@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "Employee Leave Management System",
+    "description": "Laravel Sanctum API assessment collection. Run both login requests to populate tokens.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000/api" },
+    { "key": "employee_token", "value": "" },
+    { "key": "admin_token", "value": "" },
+    { "key": "leave_type_id", "value": "1" },
+    { "key": "leave_request_id", "value": "1" },
+    { "key": "employee_id", "value": "2" }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register Employee",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"New Employee\",\n  \"email\": \"new.employee@example.com\",\n  \"password\": \"password\",\n  \"password_confirmation\": \"password\"\n}" },
+            "url": "{{base_url}}/register"
+          }
+        },
+        {
+          "name": "Employee Login",
+          "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 200) pm.collectionVariables.set('employee_token', pm.response.json().token);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"employee1@example.com\",\n  \"password\": \"password\",\n  \"device_name\": \"Postman\"\n}" },
+            "url": "{{base_url}}/login"
+          }
+        },
+        {
+          "name": "Admin Login",
+          "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 200) pm.collectionVariables.set('admin_token', pm.response.json().token);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password\",\n  \"device_name\": \"Postman\"\n}" },
+            "url": "{{base_url}}/login"
+          }
+        },
+        {
+          "name": "My Profile",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{employee_token}}" }], "url": "{{base_url}}/me" }
+        },
+        {
+          "name": "Logout",
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{employee_token}}" }], "url": "{{base_url}}/logout" }
+        }
+      ]
+    },
+    {
+      "name": "Leave Types",
+      "item": [
+        { "name": "List Leave Types", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{employee_token}}" }], "url": "{{base_url}}/leave-types" } },
+        { "name": "View Leave Type", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{employee_token}}" }], "url": "{{base_url}}/leave-types/{{leave_type_id}}" } },
+        {
+          "name": "Create Leave Type",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Study Leave\",\n  \"annual_days\": 5\n}" },
+            "url": "{{base_url}}/leave-types"
+          }
+        },
+        {
+          "name": "Update Leave Type",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Annual Leave\",\n  \"annual_days\": 21\n}" },
+            "url": "{{base_url}}/leave-types/{{leave_type_id}}"
+          }
+        },
+        { "name": "Delete Leave Type", "request": { "method": "DELETE", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{admin_token}}" }], "url": "{{base_url}}/leave-types/{{leave_type_id}}" } }
+      ]
+    },
+    {
+      "name": "Employee Leave",
+      "item": [
+        { "name": "My Balances", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{employee_token}}" }], "url": "{{base_url}}/leave-balances" } },
+        { "name": "My Requests", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{employee_token}}" }], "url": "{{base_url}}/leave-requests?status=pending&per_page=15" } },
+        {
+          "name": "Submit Leave Request",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{employee_token}}" }],
+            "body": { "mode": "raw", "raw": "{\n  \"leave_type_id\": {{leave_type_id}},\n  \"start_date\": \"2026-07-10\",\n  \"end_date\": \"2026-07-12\",\n  \"reason\": \"Family event\"\n}" },
+            "url": "{{base_url}}/leave-requests"
+          }
+        },
+        { "name": "View Leave Request", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{employee_token}}" }], "url": "{{base_url}}/leave-requests/{{leave_request_id}}" } },
+        {
+          "name": "Update Pending Request",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{employee_token}}" }],
+            "body": { "mode": "raw", "raw": "{\n  \"leave_type_id\": {{leave_type_id}},\n  \"start_date\": \"2026-07-11\",\n  \"end_date\": \"2026-07-13\",\n  \"reason\": \"Updated family event\"\n}" },
+            "url": "{{base_url}}/leave-requests/{{leave_request_id}}"
+          }
+        },
+        { "name": "Cancel Pending Request", "request": { "method": "PATCH", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{employee_token}}" }], "url": "{{base_url}}/leave-requests/{{leave_request_id}}/cancel" } }
+      ]
+    },
+    {
+      "name": "Administration",
+      "item": [
+        { "name": "List Employees", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{admin_token}}" }], "url": "{{base_url}}/employees?per_page=15" } },
+        { "name": "Filter All Requests", "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{admin_token}}" }], "url": "{{base_url}}/leave-requests?employee_id={{employee_id}}&leave_type_id={{leave_type_id}}&status=pending" } },
+        { "name": "Approve Request", "request": { "method": "PATCH", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{admin_token}}" }], "url": "{{base_url}}/leave-requests/{{leave_request_id}}/approve" } },
+        { "name": "Reject Request", "request": { "method": "PATCH", "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{admin_token}}" }], "url": "{{base_url}}/leave-requests/{{leave_request_id}}/reject" } }
+      ]
+    }
+  ]
+}

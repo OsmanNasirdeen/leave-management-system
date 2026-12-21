@@ -1,0 +1,66 @@
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.testing.example
+
+# Backend
+backend/vendor/
+backend/.phpunit.cache/
+backend/.phpunit.result.cache
+backend/storage/*.key
+backend/storage/pail/
+backend/public/build/
+backend/public/hot
+backend/public/storage
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.vercel/
+frontend/next-env.d.ts
+frontend/*.tsbuildinfo
+frontend/pnpm-debug.log*
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Private learning and assessment preparation
+/backend/LEARNING.md
+**/ASSESSMENT_PROGRESS.md
+**/assessment-progress.md
+**/assessment_progress.md
+**/*ASSESSMENT_PREP*.md
+**/*assessment-prep*.md
+**/*assessment_prep*.md
+**/*STUDY_NOTES*.md
+**/*study-notes*.md
+**/*study_notes*.md
+**/*PERSONAL_NOTES*.md
+**/*personal-notes*.md
+**/*personal_notes*.md
+**/.private/
+**/private-notes/
+**/study-notes/
+
+# Private AI exports, implementation prompts, and temporary planning
+**/AGENTS.md
+**/*AI_CONVERSATION*
+**/*ai-conversation*
+**/*ai_conversation*
+**/*CHAT_EXPORT*
+**/*chat-export*
+**/*chat_export*
+**/*IMPLEMENTATION_PROMPT*
+**/*implementation-prompt*
+**/*implementation_prompt*
+**/*TEMP_PLANNING*
+**/*temp-planning*
+**/*temp_planning*
+**/ai-exports/
+**/private-prompts/
+**/planning-notes/
