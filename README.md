@@ -1,6 +1,6 @@
 # Employee Leave Management System
 
-A small full-stack leave management system built as a Laravel assessment project. The repository is a simple monorepo with independently runnable applications:
+A full-stack employee leave management system built with Laravel and Next.js. The repository is a simple monorepo with independently runnable applications:
 
 ```text
 leave-management-system/

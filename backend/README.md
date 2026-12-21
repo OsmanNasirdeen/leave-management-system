@@ -152,4 +152,4 @@ php artisan test
 - Approval rechecks and row-locks the current-year balance in a transaction before deducting it.
 - Updating `annual_days` does not retroactively rewrite existing balances.
 - No carryover, annual reset command, notifications, multi-level approval, or reporting is included.
-- This assessment project is not a complete HR/payroll system.
+- This project focuses on leave management and is not a complete HR/payroll system.
